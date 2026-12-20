@@ -141,7 +141,7 @@ html[dir=rtl] input[type=email]{text-align:right}
 .alert.show{display:block}
 
 /* نجاح التسجيل */
-.done{display:none;padding:56px 36px;text-align:center}
+.done{display:none;padding:72px 36px;text-align:center}
 .done.show{display:block}
 .done .check{width:76px;height:76px;margin:0 auto 18px;border-radius:50%;background:#E6F6EF;display:grid;place-items:center}
 .done .check svg{width:38px;height:38px;color:var(--ok)}
@@ -150,7 +150,6 @@ html[dir=rtl] input[type=email]{text-align:right}
 .ticket{display:inline-block;margin-top:22px;padding:14px 28px;border:2px dashed var(--teal);border-radius:12px;background:#F2FBFD}
 .ticket small{display:block;color:var(--muted);font-size:.82rem}
 .ticket b{font-family:"Sora",sans-serif;font-size:1.7rem;color:var(--ink);letter-spacing:.04em}
-.again{margin-top:22px;background:none;border:0;color:var(--teal);font:700 .95rem var(--font);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 
 footer{position:relative;margin-top:56px;background:var(--ink);color:#C9D8EC;padding:46px 24px 30px;overflow:hidden}
 footer::before{content:"";position:absolute;inset-inline-end:-70px;top:-90px;width:150px;height:150px;border-radius:28px;rotate:45deg;background:var(--cyan);opacity:.9}
@@ -209,6 +208,7 @@ html[lang="en"] .contact a{justify-content:flex-start}
   .privacy{text-align:center;max-width:none}
   .btn{width:100%;justify-content:center}
 }
+
 </style>
 </head>
 <body>
@@ -281,7 +281,7 @@ html[lang="en"] .contact a{justify-content:flex-start}
       <ol class="steps">
         <li data-i18n="s1">املأ معلوماتك كما تريد أن تظهر في الشهادة.</li>
         <li data-i18n="s2">اكتب بريدك الإلكتروني بشكل صحيح.</li>
-        <li data-i18n="s3">احتفظ برقم التسجيل الذي يظهر بعد الإرسال.</li>
+        <li data-i18n="s3">اضغط "سجّل" وانتظر رسالة التأكيد.</li>
       </ol>
           </aside>
 
@@ -331,10 +331,7 @@ html[lang="en"] .contact a{justify-content:flex-start}
 
       <div class="done" id="done" aria-live="polite">
         <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-        <h2 data-i18n="doneT">تم تسجيل حضورك</h2>
-        <p data-i18n="doneP">نراك في الندوة يوم الاثنين 21/12/2026 الساعة 10:00 صباحاً.</p>
-        <div class="ticket"><small data-i18n="regNo">رقم التسجيل</small><b id="regNo">—</b></div>
-        <div><button class="again" id="again" type="button" data-i18n="again">تسجيل شخص آخر</button></div>
+        <h2 data-i18n="doneT">تم التسجيل</h2>
       </div>
     </div>
   </div>
@@ -366,14 +363,14 @@ const T = {
   lead:"تهدف الندوة إلى تعزيز المعرفة الأكاديمية في تكنولوجيا الإعلام الرقمي، والتعريف بأحدث الاتجاهات في الذكاء الاصطناعي والتصميم التفاعلي والوسائط الرقمية.",
   date:"الاثنين 21/12/2026",dateL:"موعد الندوة",time:"10:00 صباحاً",timeL:"وقت البدء",venue:"قاعة أروقة - عمادة الكلية",venueL:"كلية علوم الحاسوب والرياضيات",
   asideT:"سجّل حضورك في الندوة",asideP:"التسجيل متاح للطلبة والباحثين المشاركين والحضور من داخل الجامعة وخارجها.",
-  s1:"املأ معلوماتك كما تريد أن تظهر في الشهادة.",s2:"اكتب بريدك الإلكتروني بشكل صحيح.",s3:"احتفظ برقم التسجيل الذي يظهر بعد الإرسال.",
+  s1:"املأ معلوماتك كما تريد أن تظهر في الشهادة.",s2:"اكتب بريدك الإلكتروني بشكل صحيح.",s3:"اضغط \"سجّل\" وانتظر رسالة التأكيد.",
   fName:"الاسم الثلاثي",phName:"مثال: أحمد محمد علي",hName:"يُكتب كما سيظهر في شهادة الحضور.",eName:"اكتب الاسم الثلاثي كاملاً (ثلاث كلمات على الأقل).",
   fCountry:"الدولة",phCountry:"العراق",fCity:"المدينة",phCity:"الموصل",fWork:"مكان العمل أو الدراسة",phWork:"مثال: جامعة الموصل - كلية علوم الحاسوب والرياضيات",
   eReq:"هذا الحقل مطلوب.",eCountry:"اختر الدولة من القائمة.",fEmail:"البريد الإلكتروني",hEmail:"يُسمح بتسجيل واحد لكل بريد إلكتروني.",phCountrySel:"اختر دولتك",
   eEmail:"اكتب بريداً إلكترونياً صحيحاً.",
   privacy:"تُستخدم معلوماتك لتنظيم الندوة وإصدار شهادات الحضور فقط.",submit:"سجّل",sending:"جارٍ التسجيل...",
-  doneT:"تم تسجيل حضورك",doneP:"نراك في الندوة يوم الاثنين 21/12/2026 الساعة 10:00 صباحاً.",regNo:"رقم التسجيل",again:"تسجيل شخص آخر",
-  dup:"هذا البريد مسجّل مسبقاً. رقم تسجيلك: ",net:"تعذّر الاتصال بالخادم. تحقق من الإنترنت وحاول مرة أخرى.",noUrl:"لم يتم ربط الموقع بجدول التسجيل بعد.",
+  doneT:"تم التسجيل",
+  dup:"هذا البريد مسجّل مسبقاً.",net:"تعذّر الاتصال بالخادم. تحقق من الإنترنت وحاول مرة أخرى.",noUrl:"لم يتم ربط الموقع بجدول التسجيل بعد.",
   foot:"© 2026 جامعة الموصل - كلية علوم الحاسوب والرياضيات",langTo:"English",langAria:"Switch to English"
  },
  en:{
@@ -384,14 +381,14 @@ const T = {
   lead:"The seminar aims to strengthen academic knowledge in digital media technology and introduce the latest trends in artificial intelligence, interactive design and digital media.",
   date:"Monday, 21/12/2026",dateL:"Seminar date",time:"10:00 AM",timeL:"Start time",venue:"Arwiqa Hall, Deanery",venueL:"College of Computer Science & Mathematics",
   asideT:"Register your attendance",asideP:"Open to students, participating researchers and attendees from inside and outside the university.",
-  s1:"Enter your details as you want them on your certificate.",s2:"Enter a valid email address.",s3:"Keep the registration number shown after you submit.",
+  s1:"Enter your details as you want them on your certificate.",s2:"Enter a valid email address.",s3:"Press Register and wait for the confirmation.",
   fName:"Full name (three parts)",phName:"e.g. Ahmed Mohammed Ali",hName:"Written exactly as it should appear on the certificate.",eName:"Enter your full three-part name (at least three words).",
   fCountry:"Country",phCountry:"Iraq",fCity:"City",phCity:"Mosul",fWork:"Workplace or institution",phWork:"e.g. University of Mosul - College of CS & Mathematics",
   eReq:"This field is required.",eCountry:"Select your country from the list.",fEmail:"Email",hEmail:"One registration per email address.",phCountrySel:"Select your country",
   eEmail:"Enter a valid email address.",
   privacy:"Your details are used only to organise the seminar and issue attendance certificates.",submit:"Register",sending:"Registering...",
-  doneT:"You're registered",doneP:"See you at the seminar on Monday, 21/12/2026 at 10:00 AM.",regNo:"Registration number",again:"Register someone else",
-  dup:"This email is already registered. Your registration number: ",net:"Couldn't reach the server. Check your connection and try again.",noUrl:"The site isn't connected to the registration sheet yet.",
+  doneT:"Registered successfully",
+  dup:"This email is already registered.",net:"Couldn't reach the server. Check your connection and try again.",noUrl:"The site isn't connected to the registration sheet yet.",
   foot:"© 2026 University of Mosul - College of Computer Science & Mathematics",langTo:"العربية",langAria:"التبديل إلى العربية"
  }
 };
@@ -469,13 +466,12 @@ $("regForm").addEventListener("submit", async e => {
       const r = await fetch(SCRIPT_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(data)});
       res = await r.json();
     }
-    if (res.ok){ $("regNo").textContent = res.id; $("regForm").style.display = "none"; $("done").classList.add("show"); $("done").scrollIntoView({behavior:"smooth", block:"center"}); }
-    else if (res.code === "DUPLICATE") showAlert(T[lang].dup + res.id);
+    if (res.ok){ $("regForm").style.display = "none"; $("done").classList.add("show"); $("done").scrollIntoView({behavior:"smooth", block:"center"}); }
+    else if (res.code === "DUPLICATE") showAlert(T[lang].dup);
     else showAlert(res.message || T[lang].net);
   } catch(err){ showAlert(T[lang].net); }
   btn.disabled = false; btn.classList.remove("loading"); btn.lastElementChild.textContent = T[lang].submit;
 });
-$("again").onclick = () => { $("regForm").reset(); fillCountries(); $("done").classList.remove("show"); $("regForm").style.display = ""; $("name").focus(); };
 
 applyLang();
 </script>
